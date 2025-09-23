@@ -2,6 +2,10 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shareway/registerscreen.dart';
+import 'package:shareway/createride.dart';
+import 'package:shareway/joinride.dart';
+import 'package:shareway/transportgood.dart';
+import 'package:shareway/receivegood.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -76,7 +80,7 @@ class _HomeScreenState extends State<HomeScreen>
               color: Colors.black26,
               blurRadius: 6,
               offset: const Offset(0, 4),
-            )
+            ),
           ],
         ),
         child: Column(
@@ -88,9 +92,10 @@ class _HomeScreenState extends State<HomeScreen>
               title,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold),
+                color: Colors.white,
+                fontSize: 14,
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ],
         ),
@@ -105,8 +110,9 @@ class _HomeScreenState extends State<HomeScreen>
         children: [
           UserAccountsDrawerHeader(
             currentAccountPicture: CircleAvatar(
-              backgroundImage:
-              profileImage != null ? FileImage(profileImage!) : null,
+              backgroundImage: profileImage != null
+                  ? FileImage(profileImage!)
+                  : null,
               child: profileImage == null
                   ? const Icon(Icons.person, size: 60)
                   : null,
@@ -141,9 +147,7 @@ class _HomeScreenState extends State<HomeScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("Home"),
-      ),
+      appBar: AppBar(title: const Text("Home")),
       drawer: _buildDrawer(context),
       body: Column(
         children: [
@@ -174,7 +178,7 @@ class _HomeScreenState extends State<HomeScreen>
                     color: Colors.black26,
                     blurRadius: 10,
                     offset: Offset(0, -4),
-                  )
+                  ),
                 ],
               ),
               child: Column(
@@ -227,8 +231,11 @@ class _HomeScreenState extends State<HomeScreen>
                           icon: Icons.add_road,
                           color: Colors.green,
                           onTap: () {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(content: Text("Create Ride tapped")),
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const CreateRidePage(),
+                              ),
                             );
                           },
                         ),
@@ -237,8 +244,11 @@ class _HomeScreenState extends State<HomeScreen>
                           icon: Icons.directions_car,
                           color: Colors.blue,
                           onTap: () {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(content: Text("Join Ride tapped")),
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const JoinRidePage(),
+                              ),
                             );
                           },
                         ),
@@ -247,8 +257,12 @@ class _HomeScreenState extends State<HomeScreen>
                           icon: Icons.local_shipping,
                           color: Colors.orange,
                           onTap: () {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(content: Text("Transport Goods tapped")),
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) =>
+                                    const TransportGoodsPage(),
+                              ),
                             );
                           },
                         ),
@@ -257,8 +271,11 @@ class _HomeScreenState extends State<HomeScreen>
                           icon: Icons.inventory,
                           color: Colors.purple,
                           onTap: () {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(content: Text("Receive Goods tapped")),
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const ReceiveGoodsPage(),
+                              ),
                             );
                           },
                         ),
@@ -271,7 +288,6 @@ class _HomeScreenState extends State<HomeScreen>
           ),
         ],
       ),
-
     );
   }
 }

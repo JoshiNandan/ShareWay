@@ -156,6 +156,23 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   // Phone
                   _buildTextField(_phoneController, "Phone Number", validatePhone, Icons.phone),
                   const SizedBox(height: 15),
+
+                  // Gender Dropdown
+                  DropdownButtonFormField<String>(
+                    value: _selectedGender,
+                    decoration: InputDecoration(
+                      labelText: "Select Gender",
+                      filled: true,
+                      fillColor: Colors.grey.shade100,
+                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+                    ),
+                    items: ["Male", "Female", "Other"]
+                        .map((gender) => DropdownMenuItem(value: gender, child: Text(gender)))
+                        .toList(),
+                    onChanged: (val) => setState(() => _selectedGender = val!),
+                  ),
+                  const SizedBox(height: 15),
+
                   // ID Type Dropdown
                   DropdownButtonFormField<String>(
                     value: _selectedIdType,
@@ -171,6 +188,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     onChanged: (val) => setState(() => _selectedIdType = val!),
                   ),
                   const SizedBox(height: 15),
+
                   // ID Number
                   _buildTextField(
                     _idNumberController,
@@ -214,7 +232,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         padding: const EdgeInsets.symmetric(vertical: 16),
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                       ),
-                      child: const Text("Register", style: TextStyle(fontSize: 18,color: Colors.white)),
+                      child: const Text("Register", style: TextStyle(fontSize: 18, color: Colors.white)),
                     ),
                   ),
                 ],
